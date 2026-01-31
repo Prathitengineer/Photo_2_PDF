@@ -1,0 +1,123 @@
+{% extends 'pdf_converter/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 text-center">
+        <div class="hero-section mb-5">
+            <h1 class="display-4 mb-4">
+                <i class="fas fa-file-pdf text-primary"></i> Photo to PDF Converter
+            </h1>
+            <p class="lead mb-4">Convert your photos to high-quality PDF files with custom sequencing - No complicated signup required!</p>
+        </div>
+
+        <!-- Quick Start Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        <h2 class="mb-4">Get Started in Seconds</h2>
+                        <p class="lead mb-4">Choose how you want to start:</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100 border-success">
+                                    <div class="card-header bg-success text-white text-center">
+                                        <h4 class="mb-0"><i class="fas fa-bolt"></i> Quick Start</h4>
+                                    </div>
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">Continue as Guest</h5>
+                                        <p class="card-text">No registration needed. Start converting immediately with a temporary account.</p>
+                                        <a href="{% url 'guest_login' %}" class="btn btn-success btn-lg w-100">
+                                            <i class="fas fa-rocket"></i> Start Converting Now
+                                        </a>
+                                        <small class="text-muted mt-2 d-block">
+                                            <i class="fas fa-info-circle"></i> Your session lasts for 5 minutes
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100 border-primary">
+                                    <div class="card-header bg-primary text-white text-center">
+                                        <h4 class="mb-0"><i class="fas fa-user"></i> Permanent Account</h4>
+                                    </div>
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">Create Account</h5>
+                                        <p class="card-text">Save your preferences and access your conversion history.</p>
+                                        <div class="d-grid gap-2">
+                                            <a href="{% url 'signup' %}" class="btn btn-primary">
+                                                <i class="fas fa-user-plus"></i> Create Account
+                                            </a>
+                                            <a href="{% url 'login' %}" class="btn btn-outline-primary">
+                                                <i class="fas fa-sign-in-alt"></i> Sign In
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2 class="mb-4">How It Works</h2>
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="text-center p-3">
+                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-upload fa-2x"></i>
+                            </div>
+                            <h5>1. Upload Photos</h5>
+                            <p class="text-muted">Select multiple photos from your device</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="text-center p-3">
+                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-sort fa-2x"></i>
+                            </div>
+                            <h5>2. Arrange Order</h5>
+                            <p class="text-muted">Drag and drop to arrange sequence</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="text-center p-3">
+                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-edit fa-2x"></i>
+                            </div>
+                            <h5>3. Name PDF</h5>
+                            <p class="text-muted">Give your PDF a custom name</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="text-center p-3">
+                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-download fa-2x"></i>
+                            </div>
+                            <h5>4. Download</h5>
+                            <p class="text-muted">Get high-quality PDF instantly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Guest Button at Bottom -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="text-center">
+                    <p class="mb-3">Just want to try it out?</p>
+                    <a href="{% url 'guest_login' %}" class="btn btn-outline-success btn-lg">
+                        <i class="fas fa-play-circle"></i> Quick Demo as Guest
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

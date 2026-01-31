@@ -1,0 +1,45 @@
+{% extends 'pdf_converter/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-check-circle"></i> PDF Ready for Download
+                </h3>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <i class="fas fa-file-pdf fa-5x text-success mb-3"></i>
+                    <h4>Your PDF is Ready!</h4>
+                    <p class="text-muted">The download should start automatically.</p>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <a href="{% url 'upload_photos' %}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Another PDF
+                    </a>
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-home"></i> Return to Home
+                    </a>
+                </div>
+                
+                <div class="mt-4">
+                    <small class="text-muted">
+                        If the download doesn't start automatically, 
+                        <a href="{% url 'generate_pdf' %}" class="alert-link">click here</a>.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-redirect to PDF generation after a short delay
+    setTimeout(function() {
+        window.location.href = "{% url 'generate_pdf' %}";
+    }, 1000);
+</script>
+{% endblock %}
